@@ -13,6 +13,24 @@ The creation of a LM for sales transactions is to assist on answering questions 
 Because my dataset contains only transactions from 2019 and purchasing behaviour may vary substantially by month, a purely chronological split could introduce a seasonal distribution difference between training and testing. Therefore, I will use a stratified 70/15/15 train-development-test split. The split will preserve approximately similar distributions of important variables such as month, country, and product characteristics across all three sets. The test questions will be held out from training and used only for final evaluation. I do not want to predict future sales.
 
 Where will the raw data be stored? In Google Cloud Storage in CSV format, preserving the original source.
+Public Sales Transaction CSV
+       |
+       v
+   Local download
+       |
+       v
+GCS: gs://sales-dh/raw data/sales_transaction.csv
+       |
+       +------------------> BigQuery: new_sales_transaction_raw.csv
+       |
+       v
+Train / Dev / Test split
+       |
+       v
+8-fold stratified CV
+       |
+       v
+GCS: sharded/
 
 Where will processed data be stored? In Google Cloud Storage and BigQuery. Processed tables will be stored as Parquet files, as it is efficient, compressed and columnar. Each file will have a version identifier and timestamp. 
 What file formats should I use? 
