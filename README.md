@@ -16,7 +16,7 @@ Where will the raw data be stored? In Google Cloud Storage in CSV format, preser
 Public Sales Transaction CSV
        |
        v
-   Local download
+\n   Local download
        |
        v
 GCS: gs://sales-dh/raw data/sales_transaction.csv
